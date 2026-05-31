@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Navigator — Твоя траектория</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="logo-wrapper">
+            <img src="/assets/logo.png" alt="Skill Navigator Logo" class="logo-img">
+            <h2>Skill Navigator</h2>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="configurator">
+            <div class="field-group">
+                <h3>Ваши навыки:</h3>
+                <div class="checkbox-list">
+                    <label><input type="checkbox" value="Python"> Python</label>
+                    <label><input type="checkbox" value="SQL"> SQL</label>
+                    <label><input type="checkbox" value="ML"> Machine Learning</label>
+                    <label><input type="checkbox" value="Cloud"> Cloud Systems</label>
+                    <label><input type="checkbox" value="Soft"> Soft Skills</label>
+                </div>
+            </div>
+            
+            <div class="field-group">
+                <h3>Целевая роль:</h3>
+                <select id="goal">
+                    <option value="Junior ML Engineer">Junior ML Engineer</option>
+                    <option value="Data Analyst">Data Analyst</option>
+                    <option value="Team Lead">Team Lead</option>
+                </select>
+            </div>
+        </section>
+
+        <button class="btn-build" id="buildBtn">Построить траекторию</button>
+
+        <div id="loader">
+            <div class="spinner"></div>
+            <p>ИИ анализирует зависимости навыков...</p>
+        </div>
+
+        <section id="results">
+            <div class="results-grid">
+                <div class="chart-box">
+                    <h3>Анализ соответствия роли</h3>
+                    <canvas id="radarChart"></canvas>
+                </div>
+                <div class="info-box">
+                    <h3>Рекомендованные курсы</h3>
+                    <div id="courseList" class="course-cards-container"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

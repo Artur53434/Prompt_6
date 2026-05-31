@@ -1,0 +1,87 @@
+// Данные для имитации ответа "нейронки"
+const skillsData = {
+    "Junior ML Engineer": {
+        scores: [0.6, 0.4, 0.9, 0.3, 0.5],
+        courses: ["Математика для Data Science", "Курс по Scikit-Learn", "Введение в нейросети"]
+    },
+    "Data Analyst": {
+        scores: [0.4, 0.9, 0.2, 0.4, 0.7],
+        courses: ["SQL для экспертов", "Визуализация в Tableau", "A/B тесты: основы"]
+    },
+    "Team Lead": {
+        scores: [0.3, 0.2, 0.1, 0.5, 0.95],
+        courses: ["Управление конфликтами", "System Design", "Agile & Scrum Master"]
+    }
+};
+
+let myRadarChart = null; // Инстанс графика для последующего удаления
+
+document.getElementById('buildBtn').addEventListener('click', function() {
+    const loader = document.getElementById('loader');
+    const results = document.getElementById('results');
+    const btn = this;
+
+    // Скрываем прошлые результаты и показываем лоадер
+    results.style.display = 'none';
+    loader.style.display = 'block';
+    btn.disabled = true;
+
+    // Имитация работы "ML-алгоритма"
+    setTimeout(() => {
+        const goal = document.getElementById('goal').value;
+        updateUI(goal);
+
+        loader.style.display = 'none';
+        results.style.display = 'block';
+        btn.disabled = false;
+    }, 2000);
+});
+
+function updateUI(role) {
+    const data = skillsData[role];
+    
+    // 1. Обновляем курсы
+    const listContainer = document.getElementById('courseList');
+    listContainer.innerHTML = data.courses
+        .map(course => `<p>📍 ${course}</p>`)
+        .join('');
+
+    // 2. Отрисовываем диаграмму
+    renderRadar(data.scores);
+}
+
+function renderRadar(scores) {
+    const ctx = document.getElementById('radarChart').getContext('2d');
+
+    // FIX: Если график уже существует — уничтожаем его, чтобы не было наслоения
+    if (myRadarChart) {
+        myRadarChart.destroy();
+    }
+
+    myRadarChart = new Chart(ctx, {
+        type: 'radar',
+        data: {
+            labels: ['Python', 'SQL', 'ML', 'Cloud', 'Soft Skills'],
+            datasets: [{
+                label: 'Необходимый уровень',
+                data: scores,
+                backgroundColor: 'rgba(0, 206, 209, 0.2)',
+                borderColor: '#00ced1',
+                borderWidth: 3,
+                pointBackgroundColor: '#0056b3'
+            }]
+        },
+        options: {
+            scales: {
+                r: {
+                    beginAtZero: true,
+                    max: 1,
+                    ticks: { display: false }
+                }
+            },
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+}
